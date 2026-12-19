@@ -16,8 +16,10 @@ Dauys gives an OSI a **secret ballot with a result anyone can recount**:
 
 ## 1. Team
 
-- Name: _(team members: fill in before submitting)_
-- Role: _(product, development, demo)_
+Solo project.
+
+- Name: Asel Sagynbek (Асель Сагынбек)
+- Role: everything: idea, product, protocol design, development with Claude Code, testing on testnet, demo video
 
 ## 2. Project Description
 
