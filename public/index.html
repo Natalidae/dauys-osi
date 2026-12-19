@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dauys · тайное голосование ОСИ на Zcash</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗳️</text></svg>">
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">{ "imports": { "@noble/hashes/": "/vendor/noble/" } }</script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">🗳️</span>
+      <div>
+        <h1>Dauys</h1>
+        <p class="tag" data-i18n="tagline"></p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="chair" class="on" data-i18n="tab.chair"></button>
+      <button role="tab" data-tab="phone" data-i18n="tab.phone"></button>
+      <button role="tab" data-tab="audit" data-i18n="tab.audit"></button>
+    </nav>
+    <div class="lang"><button data-lang="ru">RU</button><button data-lang="kk">KZ</button><button data-lang="en">EN</button></div>
+  </header>
+  <div id="statusbar" class="statusbar"></div>
+
+  <main>
+    <!-- CHAIR -->
+    <section id="tab-chair" class="tab on">
+      <div class="grid">
+        <form id="newpoll" class="card">
+          <h2 data-i18n="chair.new"></h2>
+          <label><span data-i18n="f.building"></span><input name="building" maxlength="60" value="ЖК «Алатау», ул. Абая 10"></label>
+          <label><span data-i18n="f.question"></span><textarea name="question" rows="2" maxlength="200">Ремонт кровли за 4,2 млн ₸ из фонда капремонта?</textarea></label>
+          <label><span data-i18n="f.options"></span><input name="options" value="За, Против, Воздерживаюсь"></label>
+          <div class="three">
+            <label><span data-i18n="f.units"></span><input name="units" type="number" min="2" max="400" value="6"></label>
+            <label><span data-i18n="f.quorum"></span><input name="quorum" type="number" min="1" max="100" value="50"></label>
+            <label><span data-i18n="f.window"></span><input name="window" type="number" min="2" max="10000" value="6"></label>
+          </div>
+          <p class="muted small" data-i18n="chair.newHelp"></p>
+          <button type="submit" class="primary" data-i18n="chair.create"></button>
+          <p id="newpollErr" class="err"></p>
+        </form>
+        <div class="card">
+          <h2 data-i18n="chair.polls"></h2>
+          <div id="polls" class="list"></div>
+        </div>
+      </div>
+      <div id="poll" class="card hidden"></div>
+    </section>
+
+    <!-- OWNER PHONE -->
+    <section id="tab-phone" class="tab">
+      <div class="grid">
+        <div class="card">
+          <h2 data-i18n="phone.title"></h2>
+          <p class="muted" data-i18n="phone.help"></p>
+          <label><span data-i18n="phone.poll"></span><select id="phonePoll"></select></label>
+          <label><span data-i18n="phone.unit"></span><select id="phoneUnit"></select></label>
+          <div id="phoneWallet" class="muted small"></div>
+          <h3 data-i18n="phone.whatServer"></h3>
+          <ul id="phoneLeak" class="leak"></ul>
+        </div>
+        <div class="phone-wrap"><div class="phone" id="phone"></div></div>
+      </div>
+    </section>
+
+    <!-- AUDIT -->
+    <section id="tab-audit" class="tab">
+      <form id="auditForm" class="card narrow">
+        <h2 data-i18n="audit.title"></h2>
+        <p class="muted" data-i18n="audit.help"></p>
+        <label><span data-i18n="audit.poll"></span><input name="pollId" required></label>
+        <label><span data-i18n="audit.ledgerKey"></span><textarea name="ledgerKey" rows="3" required></textarea></label>
+        <label><span data-i18n="audit.boxKey"></span><textarea name="boxKey" rows="3" required></textarea></label>
+        <label><span data-i18n="audit.from"></span><input name="from" type="number" required></label>
+        <button type="submit" class="primary" data-i18n="audit.run"></button>
+        <p id="auditErr" class="err"></p>
+        <div id="auditOut"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot small muted" data-i18n="footer"></footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
